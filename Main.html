@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC Wilson</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.015;
+            z-index: 1000;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+            line-height: 0.9;
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 3rem;
+            letter-spacing: 0.05em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+            50% { transform: translateX(-50%) translateY(10px); opacity: 0.8; }
+        }
+
+        .glass-section {
+            margin: 8rem 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 5rem 4rem;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 0, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 3rem;
+            letter-spacing: 0.01em;
+        }
+
+        .body-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(0, 0, 0, 0.8);
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        .body-text p {
+            margin-bottom: 2rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.3);
+            margin: 4rem 0;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 6rem 0;
+        }
+
+        .column-card {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 3rem 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .column-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .column-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .column-card p {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: rgba(0, 0, 0, 0.7);
+            font-weight: 300;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .philosophy-card {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(100px) saturate(200%);
+            -webkit-backdrop-filter: blur(100px) saturate(200%);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .philosophy-card:hover {
+            background: rgba(255, 255, 255, 0.75);
+            border-color: rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+            box-shadow: 
+                0 12px 48px rgba(31, 38, 135, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .philosophy-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .philosophy-card p {
+            font-size: 1rem;
+            line-height: 1.9;
+            color: rgba(0, 0, 0, 0.85);
+            font-weight: 400;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .work-item {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .work-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 0, 0, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .work-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .work-tags {
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+        .work-item p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(0, 0, 0, 0.7);
+            font-weight: 300;
+        }
+
+        .contact-section {
+            padding: 10rem 2rem;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+        }
+
+        .contact-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .contact-subtitle {
+            font-size: 1.1rem;
+            color: rgba(0, 0, 0, 0.6);
+            margin-bottom: 4rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 1.2rem 3rem;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #0a0a0a;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer p {
+            font-size: 1rem;
+            color: rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            font-weight: 1000;
+        }
+
+        @media (max-width: 1024px) {
+            .three-column {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .glass-card {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>UC WILSON</h1>
+            <p class="hero-tagline">Insist on the Impossible</p>
+        </div>
+        <div class="scroll-indicator">Scroll</div>
+    </div>
+
+    <section class="glass-section">
+        <div class="glass-card">
+            <h2 class="section-title">Hello, I'm Wilson—or UC as some friends call me.</h2>
+            
+            <div class="body-text">
+                <p>
+                    I am a transhumanist, immortalist, and Christian. A computer engineer with a passion for fashion, 
+                    computing technologies, philosophy, medical technologies, and politics.
+                </p>
+                
+                <div class="divider"></div>
+                
+                <p>
+                    My neurodivergent mind is sometimes helplessly analytical, forcing me to go both broad and deep to 
+                    truly understand things. This has led me across politics and policy, technology, and business—having started 
+                    three ventures between ages 12 and 20.
+                </p>
+                
+                <p>
+                    I tend to have a very systematic view of societies and countries, making them appear as systems in my mind. 
+                    I believe technology and policies should be humane and human-first. 
+                    I believe all societies can become wealthy, prosperous, and worthy of the human experience if political leaders and operators 
+                    take care to implement and systematically refine and improve policies over time. 
+                    I really enjoy reading, and some of the few gems I have enjoyed recently are Abundance by Ezra Klein and Derek Thompson, 
+                    The Design of Everyday Things, What Things Do, Building A Large Language Model by Sebastian Raschka, and Apple in China.
+                </p>
+                
+                <p>
+                    I fit well as a hypereffective product manager or a philosophical software architect and engineer. I'm interested 
+                    in understanding economies, consumer behavior, and how policies shape the business landscape.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 4rem;">
+            Technology. Philosophy. Fashion.
+        </h2>
+        
+        <div class="three-column">
+           <div class="column-card">
+                <h3>A Note on Technology</h3>
+                <p>All technology products that do not solve a problem, such as provide healing, increase productivity and reduce the pain of labor, make society and its processes more efficient, etc, or provide necessary ethical entertainment which the human mind needs, are a waste of time and resources.</p>
+            </div>
+            <div class="column-card">
+                <h3>A Note on Governance and Society</h3>
+                <p>Building a wealthy society comes down to two basic things. Making the difficult necessary tasks easy, and making the scarce necessary commodities or services abundant. All societies that struggle financially are failing in one or both of these. Nigeria, for instance. Canada, for instance.</p>
+            </div>
+            <div class="column-card">
+                <h3>A Note on Learning Technologies</h3>
+                <p>Learning technologies must provide a real-world context of whatever a student is trying to learn and allow them to learn by doing in order to be effective and better than the traditional methods of learning we have today.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-section">
+        <div class="glass-card">
+            <h2 class="section-title" style="text-align: center;">
+                Building Consequential Technologies
+            </h2>
+            
+            <p style="text-align: center; font-size: 1.1rem; color: rgba(0, 0, 0, 0.7); max-width: 800px; margin: 0 auto 4rem; line-height: 2; font-weight: 300;">
+                I am interested in building or helping build technologies that consequentially affects areas like AI, biotech, education, politics, and entertainment. 
+                Work that improves the human experience. <br> <br>Here are skills and tools I have experience with, and RESEARCH AREAS I AM INTERESTED IN.
+            </p>
+
+            <div class="two-column">
+                <div class="philosophy-card">
+                    <h4>Web Development</h4>
+                    <p>Frontend: HTML, CSS, JavaScript (ES6+), TypeScript, React, Next.js.<br>State & Data: Redux, Zustand, React Query.<br>Styling: Tailwind CSS, Styled Components.<br>Backend: Node.js, Express, Django, Flask, GraphQL.<br>Databases: PostgreSQL, MySQL, MongoDB.<br>Infra & Tools: Docker, Kubernetes, Git, CI/CD, Vercel, Netlify, AWS, GCP.</p>
+                </div>
+                <div class="philosophy-card">
+                    <h4>Game Development</h4>
+                    <p>Unity (C#), Unreal Engine (C++/Blueprints); gameplay systems, physics, animation, AI for games, multiplayer networking, rapid prototyping, tooling.</p>
+                </div>
+                <div class="philosophy-card">
+                    <h4>Research</h4>
+                    <p>Computer Graphics, 3D AI generation, Human-computer Interaction, Learning Technologies, Technology and Society, Human Factors, Software Engineering and Security, Public Policy Analysis.</p>
+                </div>
+                <div class="philosophy-card">
+                    <h4>AI Engineering</h4>
+                    <p>Model training & fine-tuning, inference optimisation, embeddings & vector search, PyTorch, TensorFlow, JAX, Hugging Face, LangChain, vLLM; vector DBs (FAISS, Milvus, Weaviate); distributed training & infra (Ray, Docker, Kubernetes, cloud GPU).</p>
+                </div>
+                <div class="philosophy-card">
+                    <h4>Product Management</h4>
+                    <p>Product vision & strategy, roadmaps, OKRs & metrics, user research, discovery & validation, A/B testing, growth loops, monetization, stakeholder alignment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 4rem;">
+            Selected Work
+        </h2>
+        
+        <div class="work-grid">
+            <div class="work-item">
+                <h3>Book-Buddy</h3>
+                <div class="work-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Education</span>
+                    <span class="tag">UX</span>
+                </div>
+                <p>
+                    An AI study companion that lets students learn by conversing with textbooks like human friends. 
+                    Built with custom LLMs and informed by cognitive research on memory and attention.
+                </p>
+            </div>
+            
+            <div class="work-item">
+                <h3>Custom Language Model</h3>
+                <div class="work-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Research</span>
+                </div>
+                <p>
+                    A Nano-LLM leveraging transformer architecture. Generates human-like text and code. 
+                    Part of dissertation exploring the philosophical dimensions of artificial intelligence.
+                </p>
+            </div>
+            
+            <div class="work-item">
+                <h3>OUCHE</h3>
+                <div class="work-tags">
+                    <span class="tag">Fashion</span>
+                    <span class="tag">Business</span>
+                </div>
+                <p>
+                    Now UC. Founded at 17. A Nigeria-based streetwear brand that operated for three years. 
+                    Designed collections, managed international suppliers, built sales teams.
+                </p>
+            </div>
+            
+            <div class="work-item">
+                <h3>HistoNet</h3>
+                <div class="work-tags">
+                    <span class="tag">Blockchain</span>
+                    <span class="tag">Systems</span>
+                </div>
+                <p>
+                    Democratizing historical records through blockchain. Decentralizing the recording and 
+                    accessibility of events—immutable truth in a distributed system.
+                </p>
+            </div>
+            
+            <div class="work-item">
+                <h3>Research @ UIUC</h3>
+                <div class="work-tags">
+                    <span class="tag">Research</span>
+                    <span class="tag">Software</span>
+                </div>
+                <p>
+                    Software engineering research with international team. Validating published findings, 
+                    identifying mutations, replicating results that push the field forward.
+                </p>
+            </div>
+            
+            <div class="work-item">
+                <h3>Research @ Sabancı University</h3>
+                <div class="work-tags">
+                    <span class="tag">Psychology</span>
+                    <span class="tag">Research</span>
+                </div>
+                <p>
+                    Sabancı University. Studying human mind limitations—cognition, memory, distraction. 
+                    Insights that inform how we design technologies people actually use.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2 class="contact-title">Let's Build Something</h2>
+        <p class="contact-subtitle">
+            Interested in AI, philosophy, fashion, or building consequential technology? Let's talk.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:i.odowilson@gmail.com" class="contact-link">Email</a>
+            <a href="https://www.linkedin.com/in/wilsonodo/" class="contact-link" target="_blank">LinkedIn</a>
+            <a class="contact-link" href="https://twitter.com/iodowilson" target="_blank">Twitter</a>
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>&copy; UC</p>
+    </div>
+</body>
+</html>
